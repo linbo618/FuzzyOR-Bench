@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+title: "FuzzyOR-Bench-EN"
+version: "1.0.4"
+date-released: 2026-10-22
+message: "If you use FuzzyOR-Bench-EN, cite this release and the upstream sources listed in THIRD_PARTY_NOTICES.md."
+type: dataset
+authors:
+  - name: "FuzzyOR-Bench maintainers"
+license: "other"
+keywords:
+  - fuzzy optimization
+  - mathematical programming
+  - operations research
+  - benchmark
+  - English

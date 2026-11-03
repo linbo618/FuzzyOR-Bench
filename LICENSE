@@ -1,0 +1,42 @@
+FuzzyOR-Bench Research Data and Code License
+Version 1.0.4 — 2026-10-22
+
+Copyright 2026 the FuzzyOR-Bench maintainers.
+
+1. Scope
+
+This license covers the original material created for FuzzyOR-Bench, including
+the authored questions and adaptations, annotations, mathematical reference
+models, answer records, schemas, documentation, public views, and release
+and verification tools in this repository, except for material identified as
+belonging to a third party in THIRD_PARTY_NOTICES.md.
+
+2. Permission
+
+You may copy, use, study, modify, and redistribute covered material solely for
+non-commercial research, education, benchmarking, and internal evaluation.
+You may include the covered material in a research artifact or a model
+evaluation package under these same restrictions.
+
+3. Conditions
+
+You must keep this license, THIRD_PARTY_NOTICES.md, and the citation
+information with any redistribution. You must identify substantial changes
+and must not imply endorsement by the FuzzyOR-Bench maintainers.
+
+4. Third-party material
+
+This license does not grant rights in upstream datasets, source files, source
+code, or other third-party material. The release does not bundle the upstream
+raw datasets or upstream solver repositories. Source associations and the
+conditions identified for each source are recorded in
+THIRD_PARTY_NOTICES.md. Where an upstream permission is required, obtain that
+permission before using the affected source-derived material.
+
+5. No warranty
+
+THE COVERED MATERIAL IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, AND NONINFRINGEMENT. IN
+NO EVENT SHALL THE MAINTAINERS BE LIABLE FOR ANY CLAIM, DAMAGES, OR OTHER
+LIABILITY ARISING FROM THE MATERIAL OR ITS USE.

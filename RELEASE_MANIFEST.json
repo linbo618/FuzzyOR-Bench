@@ -1,0 +1,82 @@
+{
+  "dataset_name": "FuzzyOR-Bench-EN",
+  "release_version": "1.0.4",
+  "schema_version": "2.4",
+  "language": "en",
+  "package_role": "complete_dataset_with_reference_models_and_answers",
+  "records": 150,
+  "alpha_grid": [
+    0.2,
+    0.4,
+    0.6,
+    0.8,
+    1.0
+  ],
+  "included_fields": [
+    "id",
+    "schema_profile",
+    "question",
+    "fuzzy_groundtruth",
+    "fuzzy_coefficient_groundtruth",
+    "model",
+    "code",
+    "answer",
+    "metadata"
+  ],
+  "artifacts": {
+    "dataset": {
+      "path": "dataset.json",
+      "sha256": "ea4e28f9594c57aa07ef1a492822bd1dbdc7298b023b5cb298b89b99146d120e"
+    },
+    "schema": {
+      "path": "dataset.schema.json",
+      "sha256": "4a37826751bd451cdcdf2c6cb8045c141d027efbd06fd40c8ba455f02eac3ee0"
+    },
+    "benchmark_convention": {
+      "path": "benchmark_convention.json",
+      "sha256": "49f03b85e0f64911db104809d34f4953a1d2cdffab8a2c415e2d657d8d8cd471"
+    },
+    "readme": {
+      "path": "README.md",
+      "sha256": "4017be634ba4d5060a51f3905f62207bbbd2c692dad34dd82e3040aa57c9ab29"
+    },
+    "license": {
+      "path": "LICENSE",
+      "sha256": "ae2bf939f876b38de87356278196da0f53839654e70fa76bbc9a7124d9504a7a"
+    },
+    "citation": {
+      "path": "CITATION.cff",
+      "sha256": "95531bb141f90b2de3a9354edfe477eedc4f2c4ddaed9583e55c20710e40bd23"
+    },
+    "third_party_notices": {
+      "path": "THIRD_PARTY_NOTICES.md",
+      "sha256": "80ee8e3e3d4e7450fd7ce8b3e59291c023e3304dc1364ae71419d60507e5e773"
+    },
+    "gitattributes": {
+      "path": ".gitattributes",
+      "sha256": "222c96627cc59170e54dad92d29843df41820e50e1a857e2187c4acb2a6c1e71"
+    }
+  },
+  "checks": {
+    "dataset_file_copied_from": "fuzzy-or-bench-en/dataset.json",
+    "schema_file_copied_from": "fuzzy-or-bench-en/dataset.schema.json",
+    "source_release_version": "1.0.4",
+    "source_schema_version": "2.4",
+    "source_release_verification": "passed in the parent FuzzyOR-Bench release; this package preserves the verified English dataset hash"
+  },
+  "excluded": [
+    "baseline/",
+    "dataset_tools/",
+    "release_tools/",
+    "evaluation_tools/",
+    "experiment_tools/",
+    "method notes/",
+    "experiment and validation runs/"
+  ],
+  "git_storage": {
+    "large_files": [
+      "dataset.json"
+    ],
+    "required": "Git LFS"
+  }
+}
