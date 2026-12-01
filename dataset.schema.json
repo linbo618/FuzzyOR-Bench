@@ -1,13 +1,13 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://fuzzy-or-bench.local/schema/dataset-2.4.json",
-  "title": "FuzzyOR-Bench-EN dataset schema",
-  "description": "Schema for FuzzyOR-Bench v1.0.4 gold maintenance records. Cross-field arithmetic and reference integrity are checked by python -m dataset_tools.verify.",
+  "title": "FuzzyOR-Bench bilingual dataset schema",
+  "description": "Shared schema for the English and Chinese FuzzyOR-Bench datasets. The release contains reference models, reference solver code, answers, and annotations as data fields. Cross-field integrity is checked by an external validator.",
   "type": "object",
   "required": ["dataset_name","version","schema_version","schema_file","description","evaluation_protocol","instances"],
   "properties": {
     "dataset_name": {
-      "const": "FuzzyOR-Bench-EN"
+      "enum": ["FuzzyOR-Bench-EN", "FuzzyOR-Bench-ZH"]
     },
     "version": {
       "type": "string",
@@ -251,7 +251,8 @@
           "const": "benchmark_with_reference_models_and_answers"
         },
         "public_view_generator": {
-          "const": "dataset_tools/export_public_views.py"
+          "type": "string",
+          "minLength": 1
         },
         "answer_scoring": {
           "type": "object",

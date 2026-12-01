@@ -1,10 +1,16 @@
 {
-  "dataset_name": "FuzzyOR-Bench-EN",
-  "release_version": "1.0.4",
+  "dataset_name": "FuzzyOR-Bench",
   "schema_version": "2.4",
-  "language": "en",
-  "package_role": "complete_dataset_with_reference_models_and_answers",
-  "records": 150,
+  "package_role": "bilingual_dataset_with_reference_models_and_answers",
+  "languages": [
+    "en",
+    "zh"
+  ],
+  "records_per_language": 150,
+  "record_id_range": [
+    "prob_000",
+    "prob_149"
+  ],
   "alpha_grid": [
     0.2,
     0.4,
@@ -12,70 +18,72 @@
     0.8,
     1.0
   ],
-  "included_fields": [
-    "id",
-    "schema_profile",
-    "question",
-    "fuzzy_groundtruth",
-    "fuzzy_coefficient_groundtruth",
-    "model",
-    "code",
-    "answer",
-    "metadata"
-  ],
   "artifacts": {
-    "dataset": {
-      "path": "dataset.json",
-      "sha256": "ea4e28f9594c57aa07ef1a492822bd1dbdc7298b023b5cb298b89b99146d120e"
-    },
-    "schema": {
-      "path": "dataset.schema.json",
-      "sha256": "4a37826751bd451cdcdf2c6cb8045c141d027efbd06fd40c8ba455f02eac3ee0"
-    },
-    "benchmark_convention": {
-      "path": "benchmark_convention.json",
-      "sha256": "49f03b85e0f64911db104809d34f4953a1d2cdffab8a2c415e2d657d8d8cd471"
-    },
-    "readme": {
+    "README.md": {
       "path": "README.md",
-      "sha256": "4017be634ba4d5060a51f3905f62207bbbd2c692dad34dd82e3040aa57c9ab29"
+      "bytes": 2063,
+      "sha256": "752d323640d02270d916fe4c27448f2a432fb07de68392d4eab9b82dfdf21f92"
     },
-    "license": {
+    "LICENSE": {
       "path": "LICENSE",
+      "bytes": 1811,
       "sha256": "ae2bf939f876b38de87356278196da0f53839654e70fa76bbc9a7124d9504a7a"
     },
-    "citation": {
+    "CITATION.cff": {
       "path": "CITATION.cff",
-      "sha256": "95531bb141f90b2de3a9354edfe477eedc4f2c4ddaed9583e55c20710e40bd23"
+      "bytes": 464,
+      "sha256": "a6c87881df567f84a5dbd2dc0f39e57936af22e46d2c5766dafa1d1933c69fd8"
     },
-    "third_party_notices": {
+    "THIRD_PARTY_NOTICES.md": {
       "path": "THIRD_PARTY_NOTICES.md",
-      "sha256": "80ee8e3e3d4e7450fd7ce8b3e59291c023e3304dc1364ae71419d60507e5e773"
+      "bytes": 4265,
+      "sha256": "88b4c9b80b78b50edcc4ab6df37d59fb5509633f6cc39366b2445d31f9717684"
     },
-    "gitattributes": {
+    ".gitattributes": {
       "path": ".gitattributes",
-      "sha256": "222c96627cc59170e54dad92d29843df41820e50e1a857e2187c4acb2a6c1e71"
+      "bytes": 133,
+      "sha256": "97179c902c81a3553d90aa32ac885384781f2defd541e0a9350eaeebd55de93e"
+    },
+    "benchmark_convention.json": {
+      "path": "benchmark_convention.json",
+      "bytes": 21216,
+      "sha256": "49f03b85e0f64911db104809d34f4953a1d2cdffab8a2c415e2d657d8d8cd471"
+    },
+    "dataset.schema.json": {
+      "path": "dataset.schema.json",
+      "bytes": 36037,
+      "sha256": "931d06ccec18ca176094933c447982cc4bb53f8126fcdacbcd4df5095a759304"
+    },
+    "data/en/dataset.json": {
+      "path": "data/en/dataset.json",
+      "bytes": 953881480,
+      "sha256": "33486224203eabf9d72795886968f0a48365f06d31c4143658742fa8056c13be",
+      "records": 150
+    },
+    "data/zh/dataset.json": {
+      "path": "data/zh/dataset.json",
+      "bytes": 924258290,
+      "sha256": "4e339cee699433ec4b45d31bca83cd50b7a5c9ba96203805b72e7b963db8adad",
+      "records": 150
     }
   },
-  "checks": {
-    "dataset_file_copied_from": "fuzzy-or-bench-en/dataset.json",
-    "schema_file_copied_from": "fuzzy-or-bench-en/dataset.schema.json",
-    "source_release_version": "1.0.4",
-    "source_schema_version": "2.4",
-    "source_release_verification": "passed in the parent FuzzyOR-Bench release; this package preserves the verified English dataset hash"
-  },
+  "included": [
+    "Two complete language-specific dataset files under data/en and data/zh",
+    "Shared JSON Schema",
+    "Benchmark modeling convention",
+    "Reference models, reference solver code, answers, annotations, and provenance embedded in records"
+  ],
   "excluded": [
-    "baseline/",
-    "dataset_tools/",
-    "release_tools/",
-    "evaluation_tools/",
-    "experiment_tools/",
-    "method notes/",
-    "experiment and validation runs/"
+    "baseline implementations",
+    "evaluation runners",
+    "experiment scripts",
+    "private proposed-method implementation",
+    "train/validation/test splits"
   ],
   "git_storage": {
     "large_files": [
-      "dataset.json"
+      "data/en/dataset.json",
+      "data/zh/dataset.json"
     ],
     "required": "Git LFS"
   }

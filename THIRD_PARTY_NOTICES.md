@@ -6,8 +6,8 @@ implementations, retrieval knowledge bases or their original answer files.
 The original material authored for this release is covered by `LICENSE` for
 non-commercial research, education, benchmarking and internal evaluation.
 Source associations are provenance claims, not certifications that an upstream
-formulation or real business data were preserved. The complete local mapping is
-in `dataset_docs/docs/reports/source_provenance.csv`.
+formulation or real business data were preserved. The table below is the complete
+provenance summary included in this release.
 
 | Source | Associated records | Source entry point | Published license information |
 | --- | --- | --- | --- |
