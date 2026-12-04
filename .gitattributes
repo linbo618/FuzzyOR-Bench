@@ -1,3 +1,0 @@
-* text=auto eol=lf
-data/en/dataset.json filter=lfs diff=lfs merge=lfs -text
-data/zh/dataset.json filter=lfs diff=lfs merge=lfs -text

@@ -1,6 +1,7 @@
 {
   "dataset_name": "FuzzyOR-Bench",
-  "schema_version": "2.4",
+  "dataset_version": "1.1.0",
+  "schema_version": "2.5",
   "package_role": "bilingual_dataset_with_reference_models_and_answers",
   "languages": [
     "en",
@@ -21,8 +22,8 @@
   "artifacts": {
     "README.md": {
       "path": "README.md",
-      "bytes": 2063,
-      "sha256": "752d323640d02270d916fe4c27448f2a432fb07de68392d4eab9b82dfdf21f92"
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     "LICENSE": {
       "path": "LICENSE",
@@ -31,18 +32,18 @@
     },
     "CITATION.cff": {
       "path": "CITATION.cff",
-      "bytes": 464,
-      "sha256": "a6c87881df567f84a5dbd2dc0f39e57936af22e46d2c5766dafa1d1933c69fd8"
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     "THIRD_PARTY_NOTICES.md": {
       "path": "THIRD_PARTY_NOTICES.md",
-      "bytes": 4265,
-      "sha256": "88b4c9b80b78b50edcc4ab6df37d59fb5509633f6cc39366b2445d31f9717684"
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     ".gitattributes": {
       "path": ".gitattributes",
-      "bytes": 133,
-      "sha256": "97179c902c81a3553d90aa32ac885384781f2defd541e0a9350eaeebd55de93e"
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     "benchmark_convention.json": {
       "path": "benchmark_convention.json",
@@ -51,27 +52,44 @@
     },
     "dataset.schema.json": {
       "path": "dataset.schema.json",
-      "bytes": 36037,
-      "sha256": "931d06ccec18ca176094933c447982cc4bb53f8126fcdacbcd4df5095a759304"
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
-    "data/en/dataset.json": {
-      "path": "data/en/dataset.json",
-      "bytes": 953881480,
-      "sha256": "33486224203eabf9d72795886968f0a48365f06d31c4143658742fa8056c13be",
+    "data/en/questions.jsonl": {
+      "path": "data/en/questions.jsonl",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "records": 150
     },
-    "data/zh/dataset.json": {
-      "path": "data/zh/dataset.json",
-      "bytes": 924258290,
-      "sha256": "4e339cee699433ec4b45d31bca83cd50b7a5c9ba96203805b72e7b963db8adad",
+    "data/zh/questions.jsonl": {
+      "path": "data/zh/questions.jsonl",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "records": 150
+    },
+    "data/en/dataset.json.gz": {
+      "path": "data/en/dataset.json.gz",
+      "bytes": 20253510,
+      "sha256": "ffcec68f637c6a2e59e48fd96a81aa8528245b2ae7763aed0f7cb614706cd131",
+      "records": 150,
+      "uncompressed_bytes": 389970699,
+      "uncompressed_sha256": "2c638ee933fd36b070a0c53c3995ba9f290118a7c529099841933b37dfa93d8c"
+    },
+    "data/zh/dataset.json.gz": {
+      "path": "data/zh/dataset.json.gz",
+      "bytes": 20278436,
+      "sha256": "5ddde444a8f24d003b81fe722aa69fe613d47095a2c087c8f46ac748181cc55d",
+      "records": 150,
+      "uncompressed_bytes": 389644880,
+      "uncompressed_sha256": "bbb789f1b991cb4b25816a8903316a6334e6c04ebf9798e371f137826bcbd38c"
     }
   },
   "included": [
-    "Two complete language-specific dataset files under data/en and data/zh",
-    "Shared JSON Schema",
-    "Benchmark modeling convention",
-    "Reference models, reference solver code, answers, annotations, and provenance embedded in records"
+    "Two lightweight question-only JSONL files under data/en/questions.jsonl and data/zh/questions.jsonl",
+    "Two gzip-compressed cleaned dataset files under data/en/dataset.json.gz and data/zh/dataset.json.gz (Schema 2.5, plain Git, no Git LFS required)",
+    "Shared JSON Schema (v2.5)",
+    "Benchmark modeling convention (v3.0.0)",
+    "Reference models (verification_spec), executable reference solver scripts, 5-alpha verified answers, deduplicated annotations, and clean provenance metadata"
   ],
   "excluded": [
     "baseline implementations",
@@ -81,10 +99,7 @@
     "train/validation/test splits"
   ],
   "git_storage": {
-    "large_files": [
-      "data/en/dataset.json",
-      "data/zh/dataset.json"
-    ],
-    "required": "Git LFS"
+    "large_files": [],
+    "required": "Standard Git (no Git LFS required)"
   }
 }
