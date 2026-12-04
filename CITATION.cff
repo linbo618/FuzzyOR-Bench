@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+title: "FuzzyOR-Bench"
+version: "1.1.0"
+date-released: 2026-12-03
+message: "If you use FuzzyOR-Bench, cite this release and the upstream sources listed in THIRD_PARTY_NOTICES.md."
+type: dataset
+repository-code: "https://github.com/linbo618/FuzzyOR-Bench"
+authors:
+  - name: "FuzzyOR-Bench maintainers"
+license-url: "https://github.com/linbo618/FuzzyOR-Bench/blob/main/LICENSE"
+keywords:
+  - fuzzy optimization
+  - mathematical programming
+  - operations research
+  - benchmark
+  - bilingual dataset
+  - English
+  - Chinese

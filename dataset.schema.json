@@ -1,0 +1,1276 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/linbo618/FuzzyOR-Bench/main/dataset.schema.json",
+  "title": "FuzzyOR-Bench bilingual dataset schema (v2.5)",
+  "description": "Shared schema for the English and Chinese FuzzyOR-Bench datasets (v1.1.0, Schema 2.5). Contains reference models (verification_spec), executable reference solver scripts, 5-alpha verified answers, deduplicated fuzzy annotations, and clean provenance metadata.",
+  "type": "object",
+  "required": [
+    "dataset_name",
+    "version",
+    "schema_version",
+    "schema_file",
+    "description",
+    "evaluation_protocol",
+    "instances"
+  ],
+  "properties": {
+    "dataset_name": {
+      "enum": [
+        "FuzzyOR-Bench-EN",
+        "FuzzyOR-Bench-ZH"
+      ]
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+    },
+    "schema_version": {
+      "const": "2.5"
+    },
+    "schema_file": {
+      "const": "dataset.schema.json"
+    },
+    "description": {
+      "$ref": "#/$defs/nonEmptyString"
+    },
+    "evaluation_protocol": {
+      "$ref": "#/$defs/evaluationProtocol"
+    },
+    "instances": {
+      "type": "array",
+      "minItems": 150,
+      "maxItems": 150,
+      "items": {
+        "$ref": "#/$defs/instance"
+      }
+    }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "nonEmptyString": {
+      "type": "string",
+      "minLength": 1
+    },
+    "nullableNumber": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "stringArray": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true
+    },
+    "numberArray": {
+      "type": "array",
+      "items": {
+        "type": "number"
+      }
+    },
+    "nullableNumberArray": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/nullableNumber"
+      }
+    },
+    "triangle": {
+      "type": "object",
+      "required": [
+        "type",
+        "lower",
+        "modal",
+        "upper"
+      ],
+      "properties": {
+        "type": {
+          "const": "triangular"
+        },
+        "lower": {
+          "type": "number"
+        },
+        "modal": {
+          "type": "number"
+        },
+        "upper": {
+          "type": "number"
+        }
+      },
+      "additionalProperties": false
+    },
+    "gaussian": {
+      "type": "object",
+      "required": [
+        "type",
+        "center",
+        "sigma"
+      ],
+      "properties": {
+        "type": {
+          "const": "gaussian"
+        },
+        "center": {
+          "type": "number"
+        },
+        "sigma": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        }
+      },
+      "additionalProperties": false
+    },
+    "trapezoid": {
+      "type": "object",
+      "required": [
+        "type",
+        "left_support",
+        "left_core",
+        "right_core",
+        "right_support"
+      ],
+      "properties": {
+        "type": {
+          "const": "trapezoidal"
+        },
+        "left_support": {
+          "type": "number"
+        },
+        "left_core": {
+          "type": "number"
+        },
+        "right_core": {
+          "type": "number"
+        },
+        "right_support": {
+          "type": "number"
+        }
+      },
+      "additionalProperties": false
+    },
+    "piecewisePoint": {
+      "type": "object",
+      "required": [
+        "value",
+        "membership"
+      ],
+      "properties": {
+        "value": {
+          "type": "number"
+        },
+        "membership": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "piecewiseLinearAsymmetric": {
+      "type": "object",
+      "required": [
+        "type",
+        "points"
+      ],
+      "properties": {
+        "type": {
+          "const": "piecewise_linear_asymmetric"
+        },
+        "points": {
+          "type": "array",
+          "minItems": 3,
+          "items": {
+            "$ref": "#/$defs/piecewisePoint"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "fuzzyNumber": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/triangle"
+        },
+        {
+          "$ref": "#/$defs/trapezoid"
+        },
+        {
+          "$ref": "#/$defs/piecewiseLinearAsymmetric"
+        },
+        {
+          "$ref": "#/$defs/gaussian"
+        }
+      ]
+    },
+    "displayedCoefficient": {
+      "oneOf": [
+        {
+          "type": "number"
+        },
+        {
+          "$ref": "#/$defs/fuzzyNumber"
+        }
+      ]
+    },
+    "alphaCut": {
+      "type": "array",
+      "prefixItems": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "number"
+        }
+      ],
+      "minItems": 2,
+      "maxItems": 2
+    },
+    "alphaGridCut": {
+      "type": "object",
+      "required": [
+        "alpha",
+        "cut"
+      ],
+      "properties": {
+        "alpha": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 1
+        },
+        "cut": {
+          "$ref": "#/$defs/alphaCut"
+        }
+      },
+      "additionalProperties": false
+    },
+    "aggregation": {
+      "type": "object",
+      "required": [
+        "framework",
+        "operator"
+      ],
+      "properties": {
+        "required": {
+          "type": "boolean"
+        },
+        "framework": {
+          "const": "Bellman-Zadeh"
+        },
+        "operator": {
+          "const": "minimum"
+        },
+        "criterion_priority": {
+          "type": "string"
+        },
+        "rule": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "evaluationProtocol": {
+      "type": "object",
+      "required": [
+        "primary_metrics",
+        "secondary_metrics",
+        "numeric_membership_values",
+        "input_views",
+        "leakage_policy",
+        "dataset_role",
+        "answer_scoring",
+        "coverage_summary"
+      ],
+      "properties": {
+        "primary_metrics": {
+          "$ref": "#/$defs/stringArray"
+        },
+        "secondary_metrics": {
+          "$ref": "#/$defs/stringArray"
+        },
+        "numeric_membership_values": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "input_views": {
+          "type": "object"
+        },
+        "leakage_policy": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "dataset_role": {
+          "const": "benchmark_with_reference_models_and_answers"
+        },
+        "answer_scoring": {
+          "type": "object",
+          "required": [
+            "objective_tolerance",
+            "solution_rule"
+          ],
+          "properties": {
+            "objective_tolerance": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "solution_rule": {
+              "$ref": "#/$defs/nonEmptyString"
+            }
+          },
+          "additionalProperties": false
+        },
+        "coverage_summary": {
+          "type": "object"
+        }
+      },
+      "additionalProperties": false
+    },
+    "fuzzyObject": {
+      "type": "object",
+      "required": [
+        "id",
+        "text_span_index",
+        "role",
+        "hardness",
+        "requires_aggregation",
+        "mapping_key",
+        "model_component"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "legacy_id": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "role": {
+          "enum": [
+            "linguistic_goal",
+            "preference_goal",
+            "soft_constraint",
+            "fuzzy_preference",
+            "objective_preference",
+            "fuzzy_objective_coefficient",
+            "fuzzy_constraint_coefficient",
+            "fuzzy_hard_rhs"
+          ]
+        },
+        "hardness": {
+          "enum": [
+            "soft",
+            "uncertain_parameter"
+          ]
+        },
+        "requires_aggregation": {
+          "type": "boolean"
+        },
+        "mapping_key": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "model_component": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "text_span_index": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "additionalProperties": false
+    },
+    "recognitionTargets": {
+      "type": "object",
+      "required": [
+        "fuzzy_goal_ids",
+        "soft_goal_ids",
+        "soft_constraint_ids",
+        "fuzzy_objective_coefficient_ids",
+        "fuzzy_constraint_coefficient_ids",
+        "fuzzy_hard_rhs_ids",
+        "soft_goal_boundary_ids",
+        "fuzzy_parameter_ids",
+        "requires_multi_goal_aggregation",
+        "numeric_membership_values"
+      ],
+      "properties": {
+        "fuzzy_goal_ids": {
+          "$ref": "#/$defs/stringArray"
+        },
+        "soft_goal_ids": {
+          "$ref": "#/$defs/stringArray"
+        },
+        "soft_constraint_ids": {
+          "$ref": "#/$defs/stringArray"
+        },
+        "fuzzy_preference_ids": {
+          "$ref": "#/$defs/stringArray"
+        },
+        "linguistic_goal_ids": {
+          "$ref": "#/$defs/stringArray"
+        },
+        "fuzzy_objective_coefficient_ids": {
+          "$ref": "#/$defs/stringArray"
+        },
+        "fuzzy_constraint_coefficient_ids": {
+          "$ref": "#/$defs/stringArray"
+        },
+        "fuzzy_hard_rhs_ids": {
+          "$ref": "#/$defs/stringArray"
+        },
+        "soft_goal_boundary_ids": {
+          "$ref": "#/$defs/stringArray"
+        },
+        "fuzzy_parameter_ids": {
+          "$ref": "#/$defs/stringArray"
+        },
+        "requires_multi_goal_aggregation": {
+          "type": "boolean"
+        },
+        "numeric_membership_values": {
+          "$ref": "#/$defs/nonEmptyString"
+        }
+      },
+      "additionalProperties": false
+    },
+    "fuzzyGroundtruth": {
+      "type": "object",
+      "required": [
+        "specification_status",
+        "raw_question_status",
+        "completion_source",
+        "text_spans",
+        "objects",
+        "hard_constraints",
+        "aggregation",
+        "recognition_targets",
+        "missing_information"
+      ],
+      "properties": {
+        "specification_status": {
+          "enum": [
+            "well_specified",
+            "business_question_with_hidden_reference_interpretation"
+          ]
+        },
+        "raw_question_status": {
+          "enum": [
+            "well_specified",
+            "underspecified_without_convention"
+          ]
+        },
+        "completion_source": {
+          "enum": [
+            "question",
+            "benchmark_convention",
+            "question_and_benchmark_convention",
+            "author_reference_and_benchmark_convention"
+          ]
+        },
+        "objects": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/fuzzyObject"
+          }
+        },
+        "hard_constraints": {
+          "$ref": "#/$defs/stringArray"
+        },
+        "aggregation": {
+          "$ref": "#/$defs/aggregation"
+        },
+        "recognition_targets": {
+          "$ref": "#/$defs/recognitionTargets"
+        },
+        "missing_information": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "text_spans": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/nonEmptyString"
+          },
+          "uniqueItems": true
+        }
+      },
+      "additionalProperties": false
+    },
+    "objectiveCoefficientRow": {
+      "type": "object",
+      "required": [
+        "parameter",
+        "variable",
+        "fuzzy_number",
+        "alpha_grid_cuts"
+      ],
+      "properties": {
+        "parameter": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "goal_id": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "variable": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "fuzzy_number": {
+          "$ref": "#/$defs/fuzzyNumber"
+        },
+        "alpha_grid_cuts": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/alphaGridCut"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "constraintCoefficientRow": {
+      "type": "object",
+      "required": [
+        "parameter",
+        "constraint_id",
+        "variable",
+        "fuzzy_number",
+        "alpha_grid_cuts"
+      ],
+      "properties": {
+        "parameter": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "constraint_id": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "resource_name": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "variable": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "fuzzy_number": {
+          "$ref": "#/$defs/fuzzyNumber"
+        },
+        "alpha_grid_cuts": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/alphaGridCut"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "hardRhsRow": {
+      "type": "object",
+      "required": [
+        "parameter",
+        "constraint_id",
+        "resource_name",
+        "fuzzy_number",
+        "alpha_grid_cuts"
+      ],
+      "properties": {
+        "parameter": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "constraint_id": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "resource_name": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "fuzzy_number": {
+          "$ref": "#/$defs/fuzzyNumber"
+        },
+        "alpha_grid_cuts": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/alphaGridCut"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "softGoalBoundary": {
+      "type": "object",
+      "required": [
+        "goal_id",
+        "direction",
+        "ideal_value",
+        "unacceptable_value",
+        "threshold_form",
+        "semantic_role",
+        "boundary_type",
+        "object_type"
+      ],
+      "properties": {
+        "goal_id": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "direction": {
+          "enum": [
+            "lower",
+            "upper"
+          ]
+        },
+        "ideal_value": {
+          "type": "number"
+        },
+        "unacceptable_value": {
+          "type": "number"
+        },
+        "threshold_form": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "semantic_role": {
+          "enum": [
+            "soft_constraint",
+            "fuzzy_preference",
+            "objective_preference",
+            "preference_goal"
+          ]
+        },
+        "boundary_type": {
+          "enum": [
+            "soft_requirement",
+            "aspiration_level"
+          ]
+        },
+        "object_type": {
+          "const": "soft_goal_boundary"
+        }
+      },
+      "additionalProperties": false
+    },
+    "fuzzyCoefficientGroundtruth": {
+      "type": "object",
+      "required": [
+        "present",
+        "representation",
+        "numeric_parameter_present",
+        "soft_goal_boundary_present",
+        "objective_coefficients",
+        "constraint_coefficients",
+        "hard_rhs_coefficients",
+        "soft_goal_boundaries"
+      ],
+      "properties": {
+        "present": {
+          "type": "boolean"
+        },
+        "representation": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "objective_coefficients": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/objectiveCoefficientRow"
+          }
+        },
+        "constraint_coefficients": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/constraintCoefficientRow"
+          }
+        },
+        "hard_rhs_coefficients": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/hardRhsRow"
+          }
+        },
+        "soft_goal_boundaries": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/softGoalBoundary"
+          }
+        },
+        "numeric_parameter_present": {
+          "type": "boolean"
+        },
+        "soft_goal_boundary_present": {
+          "type": "boolean"
+        }
+      },
+      "additionalProperties": false
+    },
+    "modelVariable": {
+      "type": "object",
+      "required": [
+        "symbol",
+        "domain",
+        "meaning"
+      ],
+      "properties": {
+        "symbol": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "index": {
+          "type": "string"
+        },
+        "domain": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "upper_bound": {
+          "$ref": "#/$defs/nullableNumber"
+        },
+        "meaning": {
+          "$ref": "#/$defs/nonEmptyString"
+        }
+      },
+      "additionalProperties": false
+    },
+    "linearConstraint": {
+      "type": "object",
+      "required": [
+        "name",
+        "sense",
+        "coefficients",
+        "rhs"
+      ],
+      "properties": {
+        "name": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "sense": {
+          "enum": [
+            "<=",
+            ">=",
+            "="
+          ]
+        },
+        "coefficients": {
+          "$ref": "#/$defs/numberArray"
+        },
+        "displayed_coefficients": {
+          "$ref": "#/$defs/numberArray"
+        },
+        "rhs": {
+          "type": "number"
+        }
+      },
+      "additionalProperties": false
+    },
+    "fuzzyGoal": {
+      "type": "object",
+      "required": [
+        "id",
+        "direction",
+        "coefficients",
+        "ideal",
+        "bad"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "direction": {
+          "enum": [
+            "lower",
+            "upper"
+          ]
+        },
+        "coefficients": {
+          "$ref": "#/$defs/numberArray"
+        },
+        "ideal": {
+          "type": "number"
+        },
+        "bad": {
+          "type": "number"
+        }
+      },
+      "additionalProperties": false
+    },
+    "verificationSpec": {
+      "type": "object",
+      "required": [
+        "model_name",
+        "id",
+        "seed",
+        "family",
+        "variable_domain",
+        "variable_names",
+        "variable_lb",
+        "variable_ub",
+        "hard_constraints",
+        "fuzzy_goals"
+      ],
+      "properties": {
+        "model_name": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "id": {
+          "pattern": "^prob_[0-9]{3}$"
+        },
+        "seed": {
+          "type": "integer"
+        },
+        "family": {
+          "enum": [
+            "fuzzy_single_objective_with_soft_requirements",
+            "fuzzy_multiobjective"
+          ]
+        },
+        "variable_domain": {
+          "enum": [
+            "continuous",
+            "binary",
+            "integer",
+            "mixed"
+          ]
+        },
+        "variable_domains": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "continuous",
+              "binary",
+              "integer"
+            ]
+          },
+          "minItems": 1
+        },
+        "variable_names": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/nonEmptyString"
+          },
+          "uniqueItems": true
+        },
+        "variable_lb": {
+          "$ref": "#/$defs/numberArray"
+        },
+        "variable_ub": {
+          "$ref": "#/$defs/nullableNumberArray"
+        },
+        "hard_constraints": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/linearConstraint"
+          }
+        },
+        "fuzzy_goals": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/fuzzyGoal"
+          }
+        },
+        "alpha_grid": {
+          "type": "array",
+          "items": {
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "maximum": 1
+          }
+        },
+        "fuzzy_objective": {
+          "type": "object"
+        },
+        "fuzzy_constraints": {
+          "type": "object"
+        },
+        "fuzzy_rhs": {
+          "type": "object"
+        },
+        "fuzzy_goal_coefficients": {
+          "type": "object"
+        }
+      },
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "variable_domain": {
+                "const": "mixed"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "variable_domains"
+            ]
+          }
+        }
+      ]
+    },
+    "code": {
+      "type": "object",
+      "required": [
+        "source"
+      ],
+      "properties": {
+        "language": {
+          "const": "python"
+        },
+        "solver": {
+          "const": "gurobipy"
+        },
+        "entrypoint": {
+          "const": "solve"
+        },
+        "source": {
+          "$ref": "#/$defs/nonEmptyString"
+        }
+      },
+      "additionalProperties": false
+    },
+    "answer": {
+      "type": "object",
+      "required": [
+        "status",
+        "alpha_grid",
+        "objective_values_by_alpha",
+        "solution_variable_names",
+        "solution_vectors_by_alpha",
+        "goal_values_by_alpha",
+        "goal_memberships_by_alpha",
+        "statuses_by_alpha"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "optimal",
+            "infeasible",
+            "unbounded",
+            "error",
+            "time_limit",
+            "interrupted",
+            "mixed"
+          ]
+        },
+        "alpha_grid": {
+          "const": [
+            0.2,
+            0.4,
+            0.6,
+            0.8,
+            1.0
+          ]
+        },
+        "statuses_by_alpha": {
+          "type": "array",
+          "minItems": 5,
+          "maxItems": 5,
+          "items": {
+            "enum": [
+              "optimal",
+              "infeasible",
+              "unbounded",
+              "error",
+              "time_limit",
+              "interrupted"
+            ]
+          }
+        },
+        "objective_values_by_alpha": {
+          "type": "array",
+          "minItems": 5,
+          "maxItems": 5,
+          "items": {
+            "type": [
+              "number",
+              "null"
+            ]
+          }
+        },
+        "solution_variable_names": {
+          "$ref": "#/$defs/stringArray"
+        },
+        "solution_vectors_by_alpha": {
+          "type": "array",
+          "minItems": 5,
+          "maxItems": 5,
+          "items": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "type": "number"
+            }
+          }
+        },
+        "goal_values_by_alpha": {
+          "type": "array",
+          "minItems": 5,
+          "maxItems": 5,
+          "items": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "type": "number"
+            }
+          }
+        },
+        "goal_memberships_by_alpha": {
+          "type": "array",
+          "minItems": 5,
+          "maxItems": 5,
+          "items": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "type": "number"
+            }
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "validation": {
+      "type": "object",
+      "required": [
+        "verified",
+        "solver_environment",
+        "numeric_tolerance"
+      ],
+      "properties": {
+        "verified": {
+          "type": "boolean"
+        },
+        "solver_environment": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "numeric_tolerance": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "verified_at": {
+          "$ref": "#/$defs/nonEmptyString"
+        }
+      },
+      "additionalProperties": false
+    },
+    "source": {
+      "type": "object",
+      "required": [
+        "type"
+      ],
+      "properties": {
+        "type": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "dataset": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "relationship": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "source_instance_id": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "source_family": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "source_record_name": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "source_record_id": {
+          "type": [
+            "integer",
+            "string"
+          ]
+        },
+        "dataset_url": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "citation_url": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "source_license": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "source_license_url": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "dataset_revision": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "published_article_doi": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "citation": {
+          "$ref": "#/$defs/nonEmptyString"
+        }
+      },
+      "additionalProperties": false
+    },
+    "metadata": {
+      "type": "object",
+      "required": [
+        "planning_type",
+        "subtype",
+        "problem_family",
+        "fuzzy_type",
+        "optimization_class",
+        "goal_structure",
+        "difficulty",
+        "domain",
+        "decision_variable_count",
+        "auxiliary_variable_count",
+        "hard_constraint_count",
+        "soft_goal_count",
+        "source",
+        "validation"
+      ],
+      "properties": {
+        "planning_type": {
+          "enum": [
+            "FLP",
+            "FIP",
+            "FMOP",
+            "MCDM"
+          ]
+        },
+        "subtype": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "problem_family": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "fuzzy_type": {
+          "$ref": "#/$defs/stringArray"
+        },
+        "optimization_class": {
+          "enum": [
+            "LP",
+            "MILP",
+            "MCDM"
+          ]
+        },
+        "goal_structure": {
+          "enum": [
+            "multiattribute_selection",
+            "single_objective",
+            "single_objective_plus_soft_constraints",
+            "soft_constraints_only",
+            "multiple_objectives",
+            "multiple_objectives_plus_soft_constraints",
+            "no_soft_goals"
+          ]
+        },
+        "difficulty": {
+          "enum": [
+            "simple",
+            "medium",
+            "hard",
+            "very_high"
+          ]
+        },
+        "decision_variable_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "auxiliary_variable_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "hard_constraint_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "soft_goal_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "domain": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "source": {
+          "$ref": "#/$defs/source"
+        },
+        "validation": {
+          "$ref": "#/$defs/validation"
+        }
+      },
+      "additionalProperties": false
+    },
+    "instance": {
+      "type": "object",
+      "required": [
+        "id",
+        "question",
+        "fuzzy_groundtruth",
+        "fuzzy_coefficient_groundtruth",
+        "model",
+        "code",
+        "answer",
+        "metadata"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^prob_[0-9]{3}$"
+        },
+        "question": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "fuzzy_groundtruth": {
+          "$ref": "#/$defs/fuzzyGroundtruth"
+        },
+        "fuzzy_coefficient_groundtruth": {
+          "$ref": "#/$defs/fuzzyCoefficientGroundtruth"
+        },
+        "model": {
+          "$ref": "#/$defs/model"
+        },
+        "code": {
+          "$ref": "#/$defs/code"
+        },
+        "answer": {
+          "$ref": "#/$defs/answer"
+        },
+        "metadata": {
+          "$ref": "#/$defs/metadata"
+        }
+      },
+      "additionalProperties": false
+    },
+    "model": {
+      "type": "object",
+      "required": [
+        "family",
+        "sets_parameters",
+        "variables",
+        "canonical_components",
+        "verification_spec"
+      ],
+      "properties": {
+        "family": {
+          "enum": [
+            "fuzzy_single_objective_with_soft_requirements",
+            "fuzzy_multiobjective"
+          ]
+        },
+        "sets_parameters": {
+          "type": "object"
+        },
+        "variables": {
+          "type": "array",
+          "minItems": 2,
+          "items": {
+            "$ref": "#/$defs/modelVariable"
+          }
+        },
+        "canonical_components": {
+          "type": "object"
+        },
+        "verification_spec": {
+          "$ref": "#/$defs/verificationSpec"
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}
