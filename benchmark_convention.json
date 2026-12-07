@@ -1,12 +1,23 @@
 {
   "convention_id": "fuzzy-or-bench-main",
-  "convention_version": "3.0.0",
+  "convention_version": "4.0.0",
   "document_role": "Authoritative machine-readable protocol for the main evaluation track. It defines the semantics used to generate reference solutions; it is not a problem instance and does not contain instance-specific answers.",
   "scope": {
     "primary_track": "natural-language fuzzy linear, integer, and multiobjective mathematical programming",
     "primary_numeric_scope": "Type-1 convex normal fuzzy numbers and fuzzy preferences whose deterministic counterparts are linear LP or MILP models.",
-    "included_instance_profiles": ["numeric_fuzzy_main","generated_record_v2"],
-    "excluded_from_primary_numeric_ranking": ["unmapped linguistic preferences","alternative fuzzy orderings","alternative multiobjective aggregation policies","type-2, intuitionistic, or interval-valued fuzzy sets","fuzzy decision variables","stochastic-fuzzy hybrid models","nonlinear or multistage dynamic fuzzy programs without an explicit extension profile"]
+    "included_instance_profiles": [
+      "numeric_fuzzy_main",
+      "generated_record_v2"
+    ],
+    "excluded_from_primary_numeric_ranking": [
+      "unmapped linguistic preferences",
+      "alternative fuzzy orderings",
+      "alternative multiobjective aggregation policies",
+      "type-2, intuitionistic, or interval-valued fuzzy sets",
+      "fuzzy decision variables",
+      "stochastic-fuzzy hybrid models",
+      "nonlinear or multistage dynamic fuzzy programs without an explicit extension profile"
+    ]
   },
   "normative_language": {
     "MUST": "Required for the main track.",
@@ -24,11 +35,15 @@
       "framework": "Bellman-Zadeh",
       "operator": "minimum",
       "common_satisfaction_variable": "lambda",
-      "lambda_domain": [0.0,1.0],
+      "lambda_domain": [
+        0.0,
+        1.0
+      ],
       "optimization": "maximize_lambda",
       "formula": "lambda = min_i mu_i(x)",
       "criterion_priority": "equal_importance_unless_the_question_explicitly_states_a_priority_order",
-      "tie_policy": "Any feasible solution attaining the optimal lambda is correct."
+      "tie_policy": "Any feasible solution attaining the optimal lambda is correct.",
+      "scope": "multi_objective_and_soft_constraints_only_branch"
     },
     "explicit_priority_override": {
       "allowed": true,
@@ -41,15 +56,53 @@
       "objective_with_ideal_and_unacceptable_boundaries": "Treat the objective as another fuzzy preference and include its membership in the common minimum.",
       "bare_crisp_objective_with_numeric_soft_preferences": "Keep the crisp objective as the ordinary objective when it has no supported membership boundaries. If numeric soft preferences are also present without a declared priority, treat those preferences as equally important max-min goals rather than inventing a weighted sum or lexicographic order.",
       "qualitative_model_fallback": "Do not reject a solvable narrative because it lacks a complete numeric preference table. Encode explicit entities, assignments, coverage, precedence, compatibility, and count relationships with binary or integer variables and use an alpha-independent crisp objective when no numeric fuzzy goal is supported. Derive only 0/1 incidence and bounds from entities explicitly listed in the question; never invent physical measurements, prices, capacities, or thresholds.",
-      "only_crisp_objective": "Solve the ordinary LP or MILP after alpha-cut conversion of any fuzzy coefficients. Lambda is not applicable."
+      "only_crisp_objective": "Solve the ordinary LP or MILP after alpha-cut conversion of any fuzzy coefficients. Lambda is not applicable.",
+      "single_objective_with_flexible_constraints": "Under convention 4.0.0, single-objective problems (with or without independent flexible constraints) use the parametric alpha-cut branch: optimize the original business objective directly and enforce mu_k(x) >= alpha for each independent flexible constraint."
+    },
+    "deterministic_branch_selection": {
+      "policy": "branch_by_goal_structure",
+      "single_objective_branch": {
+        "branch_id": "single_objective_alpha_cut",
+        "applicable_goal_structures": [
+          "single_objective",
+          "single_objective_plus_soft_constraints"
+        ],
+        "instance_count": 44,
+        "formulation": "Optimize the deterministic alpha-cut business objective z(x; alpha) directly in its stated direction (max or min), preserve all hard constraints H(alpha), and convert every independent flexible constraint k in S into the deterministic alpha-cut constraint mu_k(x) >= alpha (no common satisfaction variable lambda). When S is empty, the problem reduces to standard alpha-cut parameter conversion.",
+        "linear_flexible_constraint_cuts": {
+          "lower_bound_higher_is_better": "g_k(x) >= bad_k + alpha * (ideal_k - bad_k)",
+          "upper_bound_lower_is_better": "g_k(x) <= bad_k - alpha * (bad_k - ideal_k)"
+        },
+        "high_alpha_infeasibility_note": "Enforcing mu_k(x) >= alpha as hard deterministic cuts may render high-alpha instances infeasible when tight flexible cut thresholds conflict with hard constraints; such alpha points are explicitly marked status=\"infeasible\" with null numeric fields."
+      },
+      "multi_objective_branch": {
+        "branch_id": "multi_objective_max_min",
+        "applicable_goal_structures": [
+          "multiple_objectives",
+          "multiple_objectives_plus_soft_constraints",
+          "soft_constraints_only"
+        ],
+        "instance_count": 106,
+        "formulation": "Normalize all soft objectives and flexible requirements via piecewise-linear memberships mu_k(x) in [0, 1] and maximize the Bellman-Zadeh common satisfaction variable lambda = min_{k in S} mu_k(x) over H(alpha)."
+      }
     }
   },
   "membership_functions": {
     "default_family": "piecewise_linear",
     "input_boundaries": {
       "required_for_numeric_goal": true,
-      "lower_bound_goal_names": ["at_least","reach","increase","higher_is_better"],
-      "upper_bound_goal_names": ["at_most","keep_below","reduce","lower_is_better"],
+      "lower_bound_goal_names": [
+        "at_least",
+        "reach",
+        "increase",
+        "higher_is_better"
+      ],
+      "upper_bound_goal_names": [
+        "at_most",
+        "keep_below",
+        "reduce",
+        "lower_is_better"
+      ],
       "ideal_boundary_role": "membership_1",
       "unacceptable_boundary_role": "membership_0",
       "strict_ordering": "For an increasing lower-bound goal, bad < ideal. For a decreasing upper-bound goal, ideal < bad."
@@ -89,7 +142,13 @@
   },
   "fuzzy_parameter_semantics": {
     "preserve_fuzzy_parameters_before_conversion": true,
-    "allowed_representations": ["triangular","trapezoidal","piecewise_linear_asymmetric","gaussian","interval_requirement"],
+    "allowed_representations": [
+      "triangular",
+      "trapezoidal",
+      "piecewise_linear_asymmetric",
+      "gaussian",
+      "interval_requirement"
+    ],
     "generic_alpha_cut": {
       "definition": "[F]_alpha = {z : mu_F(z) >= alpha}",
       "alpha_domain": "0 < alpha <= 1",
@@ -113,7 +172,13 @@
         "alpha_cut": "Compute the leftmost and rightmost inverse intersections of the piecewise-linear membership function at alpha.",
         "five_point_reference_mapping": {
           "applicability": "Used when a question gives five ordered reference levels from a lower extreme through a representative value to an upper extreme without numerical membership grades.",
-          "membership_levels": [0.0,0.5,1.0,0.5,0.0],
+          "membership_levels": [
+            0.0,
+            0.5,
+            1.0,
+            0.5,
+            0.0
+          ],
           "status": "author_declared_standard_mapping",
           "note": "The five values need not be symmetric in value space."
         }
@@ -139,20 +204,31 @@
   "alpha_policy": {
     "mode": "parametric_grid",
     "continuous_domain": "(0,1]",
-    "evaluation_grid": [0.2,0.4,0.6,0.8,1.0],
+    "evaluation_grid": [
+      0.2,
+      0.4,
+      0.6,
+      0.8,
+      1.0
+    ],
     "grid_interpretation": "The grid is the reproducible primary evaluation set, not a claim that these are the only possible alpha values.",
     "alpha_zero": "Excluded from the primary grid because alpha=0 represents the support boundary and may include zero-membership limits.",
     "per_alpha_solution_required": true,
     "per_alpha_solution_scope": "Required for records serialized on the parametric grid. Alpha-independent preference models may be solved once and repeated on the grid; ordinary crisp models outside the parametric profile are solved once.",
     "reference_object": "For each instance, the reference stores a status at every alpha and, when that status is optimal, the corresponding x_star(alpha), objective value, and lambda_star(alpha) when lambda is applicable.",
     "applicability_matrix": {
-      "fuzzy_parameters_and_numeric_preferences": "Solve max-min lambda separately at every alpha.",
-      "fuzzy_parameters_without_numeric_preferences": "Solve the declared crisp objective separately at every alpha; lambda is not applicable.",
-      "numeric_preferences_without_fuzzy_parameters": "The model is alpha-independent. Solve max-min lambda once and repeat the identical reference result on the grid for uniform serialization.",
-      "neither_fuzzy_parameters_nor_numeric_preferences": "Solve the ordinary crisp LP or MILP once; alpha and lambda are not applicable."
+      "single_objective_with_independent_soft_constraints": "Optimize the original business objective directly at each alpha while enforcing mu_k(x) >= alpha for all independent flexible constraints; no lambda variable.",
+      "single_objective_without_independent_soft_constraints": "Optimize the original business objective directly after conservative alpha-cut parameter conversion at each alpha; no lambda variable.",
+      "multi_objective_or_soft_constraints_only_with_fuzzy_parameters": "Solve Bellman-Zadeh max-min lambda separately at every alpha.",
+      "multi_objective_or_soft_constraints_only_without_fuzzy_parameters": "Solve Bellman-Zadeh max-min lambda once and repeat the identical reference result on the grid for uniform serialization."
     },
     "per_alpha_status": {
-      "allowed": ["optimal","infeasible","unbounded","error"],
+      "allowed": [
+        "optimal",
+        "infeasible",
+        "unbounded",
+        "error"
+      ],
       "infeasible_diagnosis": "Distinguish an empty converted hard-constraint feasible region from incompatibility introduced by the main profile's outer preference-support bounds when possible. Neither case is lambda=0.",
       "error_is_reference_status": false
     },
@@ -164,7 +240,7 @@
       "report_worst_case_metric": true,
       "report_alpha_curve": true,
       "nonoptimal_points": "Status is compared first. Objective, lambda, and solution-vector metrics are computed only where the reference status is optimal; the denominator MUST be reported.",
-      "monotonicity_check": "For convex normal fuzzy numbers with nested cuts and the main conservative endpoint policy, lambda_star(alpha) SHOULD be nondecreasing across optimal alpha points. A decrease beyond tolerance indicates a likely conversion or numerical error."
+      "monotonicity_check": "For multi-objective max-min instances with nested conservative cuts, lambda_star(alpha) SHOULD be nondecreasing across optimal alpha points. For single-objective parametric alpha-cut instances with independent flexible constraints, tightening mu_k(x) >= alpha shrinks the feasible region while fuzzy parameter cuts relax conservatively, so z_star(alpha) need not be monotone and high-alpha points may become infeasible."
     }
   },
   "conservative_conversion_policy": {
@@ -192,8 +268,17 @@
   },
   "multiobjective_policy": {
     "default": "Treat all declared soft goals as equally important and maximize their common satisfaction lambda.",
-    "do_not_do": ["Do not replace max-min aggregation with a weighted sum without an explicit instance declaration.","Do not select a favorable fuzzy scenario merely because it improves the objective.","Do not compare numerical solutions produced by different aggregation policies as if they had one common optimum."],
-    "alternative_profiles": ["weighted_sum","lexicographic","epsilon_constraint","pareto_frontier"],
+    "do_not_do": [
+      "Do not replace max-min aggregation with a weighted sum without an explicit instance declaration.",
+      "Do not select a favorable fuzzy scenario merely because it improves the objective.",
+      "Do not compare numerical solutions produced by different aggregation policies as if they had one common optimum."
+    ],
+    "alternative_profiles": [
+      "weighted_sum",
+      "lexicographic",
+      "epsilon_constraint",
+      "pareto_frontier"
+    ],
     "alternative_profile_reporting": "Alternative policies MAY be included in a separate sensitivity-analysis file, but MUST have their own profile identifier and reference results.",
     "lexicographic_numeric_rule": "When an explicitly declared two-stage profile first maximizes lambda, the second stage MUST preserve lambda >= lambda_star - objective_tolerance and report both stage values."
   },
@@ -201,23 +286,63 @@
     "numeric_mapping_default": "infer_monotone_mapping_from_question",
     "structure_annotation": "Identify preference direction, relative priority, and hard-versus-soft status when possible.",
     "numeric_solution": "When a question gives ordered linguistic terms, categorical comparisons, or a preference table, the modeling system may construct a consistent normalized numeric membership mapping and use it to produce a solvable model.",
-    "mapping_requirements": ["The mapping must identify the linguistic terms and their numeric membership or ranking values.","The mapping may be inferred from the question when the question supplies an ordering or comparison basis.","The resulting deterministic values must be used consistently by the reference code and the evaluator."]
+    "mapping_requirements": [
+      "The mapping must identify the linguistic terms and their numeric membership or ranking values.",
+      "The mapping may be inferred from the question when the question supplies an ordering or comparison basis.",
+      "The resulting deterministic values must be used consistently by the reference code and the evaluator."
+    ]
   },
   "evaluation_protocol": {
     "tracks": {
       "structure_identification": {
-        "input": ["id","question"],
+        "input": [
+          "id",
+          "question"
+        ],
         "alpha_independent": true,
-        "evaluate": ["fuzzy_object_identification","fuzzy_shape_identification","fuzzy_goal_direction","hard_soft_classification","variable_domain","aggregation_identifiability"]
+        "evaluate": [
+          "fuzzy_object_identification",
+          "fuzzy_shape_identification",
+          "fuzzy_goal_direction",
+          "hard_soft_classification",
+          "variable_domain",
+          "aggregation_identifiability"
+        ]
       },
       "model_construction": {
-        "input": ["id","question","benchmark_convention"],
-        "evaluate": ["symbolic_variable_and_constraint_recovery","fuzzy_parameter_placement","membership_boundary_recovery","deterministic_compilation_rule_selection"]
+        "input": [
+          "id",
+          "question",
+          "benchmark_convention"
+        ],
+        "evaluate": [
+          "symbolic_variable_and_constraint_recovery",
+          "fuzzy_parameter_placement",
+          "membership_boundary_recovery",
+          "deterministic_compilation_rule_selection"
+        ]
       },
       "parametric_solver": {
-        "input": ["id","question","benchmark_convention"],
-        "required_output": ["status_for_each_alpha_in_evaluation_grid","one_solution_for_each_optimal_alpha","lambda_for_each_optimal_alpha_when_applicable","goal_values_and_memberships_for_each_optimal_alpha_when_applicable","hard_constraint_feasibility","machine_readable_output"],
-        "evaluate_per_alpha": ["solver_execution_success","hard_constraint_feasibility","common_satisfaction_gap","objective_optimality_gap","membership_consistency"]
+        "input": [
+          "id",
+          "question",
+          "benchmark_convention"
+        ],
+        "required_output": [
+          "status_for_each_alpha_in_evaluation_grid",
+          "one_solution_for_each_optimal_alpha",
+          "lambda_for_each_optimal_alpha_when_applicable",
+          "goal_values_and_memberships_for_each_optimal_alpha_when_applicable",
+          "hard_constraint_feasibility",
+          "machine_readable_output"
+        ],
+        "evaluate_per_alpha": [
+          "solver_execution_success",
+          "hard_constraint_feasibility",
+          "common_satisfaction_gap",
+          "objective_optimality_gap",
+          "membership_consistency"
+        ]
       }
     },
     "solution_scoring": {
@@ -229,7 +354,21 @@
       "mean_lambda_gap": "Mean over alpha points whose reference status is optimal and whose profile uses lambda; report the number of included points.",
       "worst_lambda_gap": "Maximum over alpha points whose reference status is optimal and whose profile uses lambda; report the number of included points.",
       "status_scoring": "Compare status before numerical fields. At a reference-infeasible or reference-unbounded point, score the status and do not compute lambda or objective gaps. At a reference-optimal point, a non-optimal or invalid submission fails that point and receives the maximum normalized lambda penalty when lambda applies.",
-      "invalid_solution": "A hard-constraint violation is reported separately and is not repaired silently."
+      "invalid_solution": "A hard-constraint violation is reported separately and is not repaired silently.",
+      "cross_type_primary_metrics": [
+        "RFR",
+        "NOSR"
+      ],
+      "single_objective_continuous_metrics": [
+        "Gap"
+      ],
+      "multi_objective_continuous_metrics": [
+        "Regret",
+        "MFS"
+      ],
+      "single_objective_relative_gap": "min(1, max(0, sigma_q * (z_star(alpha) - z_model(alpha))) / max(|z_star(alpha)|, 1e-9))",
+      "near_optimal_threshold": 0.05,
+      "branch_separated_reporting": "Aggregate RFR and NOSR across all 150 problems; report Gap on the 44 single-objective problems and Regret/MFS on the 106 multi-objective/soft-constraints-only problems separately."
     },
     "code_execution": {
       "solver_reference": "gurobipy",
@@ -241,8 +380,20 @@
     }
   },
   "reference_answer_policy": {
-    "alpha_grid": [0.2,0.4,0.6,0.8,1.0],
-    "compact_answer_columns": ["statuses_by_alpha","objective_values_by_alpha","solution_vectors_by_alpha","goal_values_by_alpha","goal_memberships_by_alpha"],
+    "alpha_grid": [
+      0.2,
+      0.4,
+      0.6,
+      0.8,
+      1.0
+    ],
+    "compact_answer_columns": [
+      "statuses_by_alpha",
+      "objective_values_by_alpha",
+      "solution_vectors_by_alpha",
+      "goal_values_by_alpha",
+      "goal_memberships_by_alpha"
+    ],
     "column_alignment": "Every column has exactly five entries aligned with alpha_grid; solution_variable_names gives the vector order.",
     "status_policy": "Store actual solver status independently for every alpha; never broadcast a global status as verification evidence.",
     "nonoptimal_policy": "For nonoptimal alpha results, numeric reference columns are null; nonoptimal records are not scored as verified gold.",
@@ -255,12 +406,29 @@
   },
   "alternative_semantics_policy": {
     "status": "separate_analysis_only",
-    "methods": ["possibility_measure","necessity_measure","credibility_measure","expected_value","centroid_or_defuzzification","weighted_sum_aggregation","lexicographic_aggregation","epsilon_constraint"],
+    "methods": [
+      "possibility_measure",
+      "necessity_measure",
+      "credibility_measure",
+      "expected_value",
+      "centroid_or_defuzzification",
+      "weighted_sum_aggregation",
+      "lexicographic_aggregation",
+      "epsilon_constraint"
+    ],
     "reporting_rule": "Each alternative method must specify its own semantics, parameters, reference solver, and results. Results are not averaged with main-track results."
   },
   "reproducibility": {
     "protocol_file_is_machine_readable": true,
     "reference_results_are_recomputable": true,
-    "required_metadata": ["convention_version","alpha_grid","solver_name","solver_version","runtime_environment","verification_command","numeric_tolerance"]
+    "required_metadata": [
+      "convention_version",
+      "alpha_grid",
+      "solver_name",
+      "solver_version",
+      "runtime_environment",
+      "verification_command",
+      "numeric_tolerance"
+    ]
   }
 }

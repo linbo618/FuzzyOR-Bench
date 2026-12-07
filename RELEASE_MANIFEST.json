@@ -1,7 +1,7 @@
 {
   "dataset_name": "FuzzyOR-Bench",
-  "dataset_version": "1.1.0",
-  "schema_version": "2.5",
+  "dataset_version": "1.2.0",
+  "schema_version": "2.6",
   "package_role": "bilingual_dataset_with_reference_models_and_answers",
   "languages": [
     "en",
@@ -22,8 +22,8 @@
   "artifacts": {
     "README.md": {
       "path": "README.md",
-      "bytes": 5791,
-      "sha256": "34ec2c5b23b410df12f60476a04f798f0ad2e0bd8fc9214de05387f209b18ea3"
+      "bytes": 7715,
+      "sha256": "108f18184193e861e25e941b96c397565a7c759c780ea88a10df797bede09cd6"
     },
     "LICENSE": {
       "path": "LICENSE",
@@ -32,8 +32,8 @@
     },
     "CITATION.cff": {
       "path": "CITATION.cff",
-      "bytes": 542,
-      "sha256": "68195023b3455920c5bf9129f6379c6e127931bd0c07e65b64480b98cb8db9ca"
+      "bytes": 560,
+      "sha256": "f96adefddc79d4ab5be136b554765d1ac09861b62ff453f41305846afbe0a7f9"
     },
     "THIRD_PARTY_NOTICES.md": {
       "path": "THIRD_PARTY_NOTICES.md",
@@ -47,13 +47,13 @@
     },
     "benchmark_convention.json": {
       "path": "benchmark_convention.json",
-      "bytes": 21216,
-      "sha256": "49f03b85e0f64911db104809d34f4953a1d2cdffab8a2c415e2d657d8d8cd471"
+      "bytes": 25880,
+      "sha256": "72d997ccfcc6301fe697f0815010c28aa67273a78033fd489a80cddeb5829cba"
     },
     "dataset.schema.json": {
       "path": "dataset.schema.json",
-      "bytes": 29168,
-      "sha256": "b11b1aafaba1cec7fb72aa741f556c98d2552d24829950d205ed9aa90848e66e"
+      "bytes": 31024,
+      "sha256": "4f569e9008fe7def72e22725ba7f12fee63c566b574e4765285681e6ef1c32ed"
     },
     "data/en/questions.jsonl": {
       "path": "data/en/questions.jsonl",
@@ -69,27 +69,27 @@
     },
     "data/en/dataset.json.gz": {
       "path": "data/en/dataset.json.gz",
-      "bytes": 20253510,
-      "sha256": "ffcec68f637c6a2e59e48fd96a81aa8528245b2ae7763aed0f7cb614706cd131",
+      "bytes": 20268522,
+      "sha256": "09b93bddec172d3db0e016e295bd485c62183135b30d92157a29482f35996c92",
       "records": 150,
-      "uncompressed_bytes": 389970699,
-      "uncompressed_sha256": "2c638ee933fd36b070a0c53c3995ba9f290118a7c529099841933b37dfa93d8c"
+      "uncompressed_bytes": 390002902,
+      "uncompressed_sha256": "91b5982d7006d610555ed502e894db08b0b25b83cd3a091b0dae9b04a8f77b9a"
     },
     "data/zh/dataset.json.gz": {
       "path": "data/zh/dataset.json.gz",
-      "bytes": 20278436,
-      "sha256": "5ddde444a8f24d003b81fe722aa69fe613d47095a2c087c8f46ac748181cc55d",
+      "bytes": 20292787,
+      "sha256": "9d87d3a9eb3f353e9ee982e5574d422ab8e19a21f16552ea311e87b72f8c055d",
       "records": 150,
-      "uncompressed_bytes": 389644880,
-      "uncompressed_sha256": "bbb789f1b991cb4b25816a8903316a6334e6c04ebf9798e371f137826bcbd38c"
+      "uncompressed_bytes": 389677083,
+      "uncompressed_sha256": "1d82430814012f73aab492a1ec5e1eb7a39c3b5009056b3851ef38a0e280c016"
     }
   },
   "included": [
-    "Two lightweight question-only JSONL files under data/en/questions.jsonl and data/zh/questions.jsonl",
-    "Two gzip-compressed cleaned dataset files under data/en/dataset.json.gz and data/zh/dataset.json.gz (Schema 2.5, plain Git, no Git LFS required)",
-    "Shared JSON Schema (v2.5)",
-    "Benchmark modeling convention (v3.0.0)",
-    "Reference models (verification_spec), executable reference solver scripts, 5-alpha verified answers, deduplicated annotations, and clean provenance metadata"
+    "Two lightweight question-only JSONL files under data/en/questions.jsonl and data/zh/questions.jsonl (unchanged since v1.1.0)",
+    "Two gzip-compressed cleaned dataset files under data/en/dataset.json.gz and data/zh/dataset.json.gz (v1.2.0, Schema 2.6, plain Git, no Git LFS required)",
+    "Shared JSON Schema (v2.6)",
+    "Dual-branch benchmark modeling convention (v4.0.0)",
+    "Reference models (verification_spec), executable reference solver scripts, 5-alpha verified dual-branch answers (744 optimal + 6 proven infeasible), deduplicated annotations, and clean provenance metadata"
   ],
   "excluded": [
     "baseline implementations",
@@ -101,5 +101,15 @@
   "git_storage": {
     "large_files": [],
     "required": "Standard Git (no Git LFS required)"
+  },
+  "convention_version": "4.0.0",
+  "deterministic_branches": {
+    "single_objective_alpha_cut": 44,
+    "multi_objective_max_min": 106
+  },
+  "alpha_point_summary": {
+    "total_per_language": 750,
+    "optimal_per_language": 744,
+    "infeasible_per_language": 6
   }
 }

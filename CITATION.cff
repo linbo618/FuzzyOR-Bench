@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 title: "FuzzyOR-Bench"
-version: "1.1.0"
-date-released: 2026-12-03
+version: "1.2.0"
+date-released: 2026-12-07
 message: "If you use FuzzyOR-Bench, cite this release and the upstream sources listed in THIRD_PARTY_NOTICES.md."
 type: dataset
 repository-code: "https://github.com/linbo618/FuzzyOR-Bench"
